@@ -19,7 +19,7 @@ export type Article = {
   id: string;
   slug: string;
   title: string;
-  category: "Story of Islam" | "Hadith";
+  category: string;
   excerpt: string | null;
   arabic: string | null;
   body: string;
@@ -50,3 +50,5 @@ export type Book = {
   published: boolean;
   created_at: string;
 };
+
+export type Category = { id: string; kind: "book" | "article"; name: string; created_at: string };

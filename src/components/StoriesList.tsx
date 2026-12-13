@@ -3,8 +3,9 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Article } from "@/lib/types";
 import { formatDate } from "@/lib/site";
+import { tabsFor } from "@/lib/categories";
 
-export default function StoriesList({ items }: { items: Article[] }) {
+export default function StoriesList({ items, categories }: { items: Article[]; categories: string[] }) {
   const [cat, setCat] = useState("All");
   const [q, setQ] = useState("");
   const list = items.filter((a) => (cat === "All" || a.category === cat) && `${a.title} ${a.excerpt ?? ""}`.toLowerCase().includes(q.toLowerCase()));
@@ -13,7 +14,7 @@ export default function StoriesList({ items }: { items: Article[] }) {
     <>
       <div className="flex flex-col sm:flex-row gap-4 items-center justify-between mb-8">
         <div className="flex gap-2.5">
-          {["All", "Story of Islam", "Hadith"].map((c) => (
+          {["All", ...tabsFor(categories, items.map((a) => a.category))].map((c) => (
             <button key={c} onClick={() => setCat(c)} className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${cat === c ? "bg-emerald-800 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>{c}</button>
           ))}
         </div>

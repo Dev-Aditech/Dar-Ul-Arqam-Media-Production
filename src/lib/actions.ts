@@ -3,7 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { BOOK_CATEGORIES, STATIONS, driveFileId, parseYouTube } from "@/lib/site";
+import { STATIONS, driveFileId, parseYouTube } from "@/lib/site";
+import { getCategoryNames } from "@/lib/data";
+import type { CategoryKind } from "@/lib/categories";
 import { notifyNewRequest } from "@/lib/notify";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -93,7 +95,7 @@ export async function saveArticle(formData: FormData) {
   const category = text(formData, "category");
   if (!title) fail("Please enter a title.");
   if (!body) fail("Please write the article text.");
-  if (!["Story of Islam", "Hadith"].includes(category)) fail("Choose a category.");
+  if (!(await getCategoryNames(supabase, "article")).includes(category)) fail("Choose a category.");
 
   const row = {
     title,
@@ -109,7 +111,7 @@ export async function saveArticle(formData: FormData) {
   const { error } = id
     ? await supabase.from("articles").update(row).eq("id", id)
     : await supabase.from("articles").insert({ ...row, slug: `${slugify(title)}-${Date.now().toString(36).slice(-4)}` });
-  if (error) fail("Could not save. Please try again.");
+  if (error) fail("Could not save. If you just added a new category, run supabase/categories.sql in Supabase first.");
   refresh();
   redirect("/admin/articles");
 }
@@ -132,7 +134,7 @@ export async function saveBook(formData: FormData) {
   const url = text(formData, "url");
   const category = text(formData, "category");
   if (!title) fail("Please enter the book title.");
-  if (!BOOK_CATEGORIES.includes(category)) fail("Choose a category.");
+  if (!(await getCategoryNames(supabase, "book")).includes(category)) fail("Choose a category.");
   if (!driveFileId(url)) fail("Paste a Google Drive link to the PDF file. It should look like drive.google.com/file/d/... (folder links do not work).");
 
   const row = {
@@ -154,6 +156,60 @@ export async function deleteBook(formData: FormData) {
   await supabase.from("books").delete().eq("id", text(formData, "id"));
   refresh();
   redirect("/admin/books");
+}
+
+/* ---------- Categories (eBooks and articles) ---------- */
+const itemTable = (kind: string) => (kind === "book" ? "books" : "articles");
+const done = (type: "error" | "ok", msg: string): never => redirect(`/admin/categories?${type}=${encodeURIComponent(msg)}`);
+const cleanName = (v: string) => v.replace(/\s+/g, " ").trim();
+
+export async function addCategory(formData: FormData) {
+  const supabase = await requireAdmin();
+  const kind = text(formData, "kind") as CategoryKind;
+  const name = cleanName(text(formData, "name"));
+  if (kind !== "book" && kind !== "article") return done("error", "Unknown category type.");
+  if (!name || name.length > 60) return done("error", "Enter a name of up to 60 letters.");
+
+  const { data: existing } = await supabase.from("categories").select("name").eq("kind", kind);
+  if ((existing ?? []).some((r) => String(r.name).toLowerCase() === name.toLowerCase())) return done("error", `"${name}" already exists.`);
+
+  const { error } = await supabase.from("categories").insert({ kind, name });
+  if (error) return done("error", "Could not add it. Did you run supabase/categories.sql in Supabase?");
+  refresh();
+  return done("ok", `Added "${name}".`);
+}
+
+export async function renameCategory(formData: FormData) {
+  const supabase = await requireAdmin();
+  const id = text(formData, "id");
+  const name = cleanName(text(formData, "name"));
+  const { data: row } = await supabase.from("categories").select("*").eq("id", id).maybeSingle();
+  if (!row) return done("error", "Category not found.");
+  if (!name || name.length > 60) return done("error", "Enter a name of up to 60 letters.");
+  if (name === row.name) return done("ok", "No change made.");
+
+  const { data: others } = await supabase.from("categories").select("name").eq("kind", row.kind).neq("id", id);
+  if ((others ?? []).some((r) => String(r.name).toLowerCase() === name.toLowerCase())) return done("error", `"${name}" already exists.`);
+
+  const { error } = await supabase.from("categories").update({ name }).eq("id", id);
+  if (error) return done("error", "Could not rename it. Please try again.");
+  // Items store the category name, so move them to the new name too
+  await supabase.from(itemTable(row.kind)).update({ category: name }).eq("category", row.name);
+  refresh();
+  return done("ok", `Renamed "${row.name}" to "${name}".`);
+}
+
+export async function deleteCategory(formData: FormData) {
+  const supabase = await requireAdmin();
+  const { data: row } = await supabase.from("categories").select("*").eq("id", text(formData, "id")).maybeSingle();
+  if (!row) return done("error", "Category not found.");
+
+  const { count } = await supabase.from(itemTable(row.kind)).select("*", { count: "exact", head: true }).eq("category", row.name);
+  if (count) return done("error", `"${row.name}" is used by ${count} item${count === 1 ? "" : "s"}. Rename it, or move those items to another category first.`);
+
+  await supabase.from("categories").delete().eq("id", row.id);
+  refresh();
+  return done("ok", `Deleted "${row.name}".`);
 }
 
 /* ---------- Requests ---------- */

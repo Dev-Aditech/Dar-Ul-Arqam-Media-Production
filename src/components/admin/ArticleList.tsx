@@ -8,8 +8,8 @@ import { Badge, statusBadge } from "@/components/admin/Badge";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { ConfirmDeleteButton } from "@/components/admin/ConfirmDeleteButton";
 import { ListControls } from "@/components/admin/ListControls";
+import { mergeCategories } from "@/lib/categories";
 
-const TABS = [{ key: "All", label: "All" }, { key: "Hadith", label: "Hadith" }, { key: "Story of Islam", label: "Story of Islam" }];
 const SORTS = [
   { key: "newest", label: "Newest first" }, { key: "oldest", label: "Oldest first" },
   { key: "az", label: "Title A to Z" }, { key: "za", label: "Title Z to A" }, { key: "drafts", label: "Drafts first" },
@@ -17,8 +17,9 @@ const SORTS = [
 const editBtn = "inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-900";
 const variant = (a: Article) => (a.category === "Hadith" ? "hadith" : "story") as "hadith" | "story";
 
-export function ArticleList({ items, initialCategory }: { items: Article[]; initialCategory: string }) {
-  const [tab, setTab] = useState(TABS.some((t) => t.key === initialCategory) ? initialCategory : "All");
+export function ArticleList({ items, initialCategory, categories }: { items: Article[]; initialCategory: string; categories: string[] }) {
+  const tabs = useMemo(() => [{ key: "All", label: "All" }, ...mergeCategories(categories, items.map((a) => a.category)).map((c) => ({ key: c, label: c }))], [categories, items]);
+  const [tab, setTab] = useState(tabs.some((t) => t.key === initialCategory) ? initialCategory : "All");
   const [q, setQ] = useState("");
   const [sort, setSort] = useState("newest");
 
@@ -37,7 +38,7 @@ export function ArticleList({ items, initialCategory }: { items: Article[]; init
 
   return (
     <div className="space-y-6">
-      <ListControls tabs={TABS} tab={tab} onTab={setTab} q={q} onQ={setQ} sort={sort} onSort={setSort} sortOptions={SORTS} placeholder="Search by title or text..." shown={list.length} total={items.length} />
+      <ListControls tabs={tabs} tab={tab} onTab={setTab} q={q} onQ={setQ} sort={sort} onSort={setSort} sortOptions={SORTS} placeholder="Search by title or text..." shown={list.length} total={items.length} />
 
       {list.length === 0 ? (
         <EmptyState icon="fa-book-open" description={items.length === 0 ? "You have not written any articles yet." : "No articles match your search."} actionLabel="Write an article" actionHref="/admin/articles/new" />

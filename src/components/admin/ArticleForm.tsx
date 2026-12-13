@@ -5,7 +5,8 @@ import type { Article } from "@/lib/types";
 const input = "mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-900";
 const lbl = "block text-sm font-bold text-slate-800";
 
-export function ArticleForm({ item, error }: { item: Article | null; error?: string }) {
+export function ArticleForm({ item, error, categories }: { item: Article | null; error?: string; categories: string[] }) {
+  const options = item && !categories.includes(item.category) ? [item.category, ...categories] : categories;
   return (
     <form action={saveArticle} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
       <input type="hidden" name="id" value={item?.id ?? ""} />
@@ -20,9 +21,8 @@ export function ArticleForm({ item, error }: { item: Article | null; error?: str
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="category" className={lbl}>Category <span className="text-rose-600">*</span></label>
-          <select id="category" name="category" defaultValue={item?.category ?? "Hadith"} className={input}>
-            <option value="Hadith">Hadith</option>
-            <option value="Story of Islam">Story of Islam</option>
+          <select id="category" name="category" defaultValue={item?.category ?? options[0]} className={input}>
+            {options.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
         <div>

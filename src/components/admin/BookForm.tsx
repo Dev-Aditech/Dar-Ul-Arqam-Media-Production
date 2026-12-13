@@ -2,14 +2,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { saveBook } from "@/lib/actions";
-import { BOOK_CATEGORIES, driveFileId } from "@/lib/site";
+import { driveFileId } from "@/lib/site";
 import type { Book } from "@/lib/types";
 import BookCover from "@/components/BookCover";
 
 const input = "mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-900";
 const lbl = "block text-sm font-bold text-slate-800";
 
-export function BookForm({ item, error }: { item: Book | null; error?: string }) {
+export function BookForm({ item, error, categories }: { item: Book | null; error?: string; categories: string[] }) {
+  const options = item && !categories.includes(item.category) ? [item.category, ...categories] : categories;
   const [url, setUrl] = useState(item?.url ?? "");
   const [title, setTitle] = useState(item?.title ?? "");
   const [published, setPublished] = useState(item?.published ?? true);
@@ -38,8 +39,8 @@ export function BookForm({ item, error }: { item: Book | null; error?: string })
           </div>
           <div>
             <label htmlFor="category" className={lbl}>Category <span className="text-rose-600">*</span></label>
-            <select id="category" name="category" required defaultValue={item?.category ?? BOOK_CATEGORIES[0]} className={input}>
-              {BOOK_CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+            <select id="category" name="category" required defaultValue={item?.category ?? options[0]} className={input}>
+              {options.map((c) => <option key={c}>{c}</option>)}
             </select>
           </div>
         </div>

@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { deleteBook } from "@/lib/actions";
-import { BOOK_CATEGORIES, driveFileId, driveOpen, formatDate } from "@/lib/site";
+import { driveFileId, driveOpen, formatDate } from "@/lib/site";
+import { mergeCategories } from "@/lib/categories";
 import type { Book } from "@/lib/types";
 import { statusBadge } from "@/components/admin/Badge";
 import { EmptyState } from "@/components/admin/EmptyState";
@@ -16,12 +17,12 @@ const SORTS = [
 ];
 const btn = "inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-900";
 
-export function BookList({ items }: { items: Book[] }) {
+export function BookList({ items, categories }: { items: Book[]; categories: string[] }) {
   const [tab, setTab] = useState("All");
   const [q, setQ] = useState("");
   const [sort, setSort] = useState("newest");
 
-  const tabs = useMemo(() => [{ key: "All", label: "All" }, ...BOOK_CATEGORIES.map((c) => ({ key: c, label: c }))], []);
+  const tabs = useMemo(() => [{ key: "All", label: "All" }, ...mergeCategories(categories, items.map((b) => b.category)).map((c) => ({ key: c, label: c }))], [categories, items]);
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const filtered = items.filter((b) => (tab === "All" || b.category === tab) && (!needle || [b.title, b.author, b.category, b.description].some((v) => (v ?? "").toLowerCase().includes(needle))));

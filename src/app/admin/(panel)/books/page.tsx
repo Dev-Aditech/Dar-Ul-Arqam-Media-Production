@@ -2,11 +2,13 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import type { Book } from "@/lib/types";
 import { BookList } from "@/components/admin/BookList";
+import { getCategoryNames } from "@/lib/data";
 
 export default async function BooksPage() {
   const supabase = await createClient();
   const { data, error } = await supabase.from("books").select("*").order("created_at", { ascending: false });
   const items = (data ?? []) as Book[];
+  const categories = await getCategoryNames(supabase, "book");
 
   return (
     <div className="space-y-6">
@@ -20,7 +22,7 @@ export default async function BooksPage() {
         </Link>
       </div>
       {error && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">The books table is not ready yet. In Supabase, open the SQL Editor and run the file <strong>supabase/books.sql</strong>.</p>}
-      <BookList items={items} />
+      <BookList items={items} categories={categories} />
     </div>
   );
 }

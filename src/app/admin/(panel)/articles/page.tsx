@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import type { Article } from "@/lib/types";
 import { ArticleList } from "@/components/admin/ArticleList";
+import { getCategoryNames } from "@/lib/data";
 
 type Props = { searchParams: Promise<{ category?: string }> };
 
@@ -10,6 +11,7 @@ export default async function ArticlesListPage({ searchParams }: Props) {
   const supabase = await createClient();
   const items = ((await supabase.from("articles").select("*").order("published_at", { ascending: false })).data ?? []) as Article[];
 
+  const categories = await getCategoryNames(supabase, "article");
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -21,7 +23,7 @@ export default async function ArticlesListPage({ searchParams }: Props) {
           <i className="fa-solid fa-plus text-xs text-amber-400" aria-hidden="true" /><span>Write an article</span>
         </Link>
       </div>
-      <ArticleList items={items} initialCategory={category} />
+      <ArticleList items={items} initialCategory={category} categories={categories} />
     </div>
   );
 }

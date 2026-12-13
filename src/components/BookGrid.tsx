@@ -2,15 +2,16 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Book } from "@/lib/types";
-import { BOOK_CATEGORIES, driveDownload, driveFileId } from "@/lib/site";
+import { driveDownload, driveFileId } from "@/lib/site";
+import { tabsFor } from "@/lib/categories";
 import BookCover from "@/components/BookCover";
 
-export default function BookGrid({ books }: { books: Book[] }) {
+export default function BookGrid({ books, categories }: { books: Book[]; categories: string[] }) {
   const [cat, setCat] = useState("All");
   const [q, setQ] = useState("");
 
   // Only show category tabs that actually have books
-  const tabs = useMemo(() => ["All", ...BOOK_CATEGORIES.filter((c) => books.some((b) => b.category === c))], [books]);
+  const tabs = useMemo(() => ["All", ...tabsFor(categories, books.map((b) => b.category))], [books, categories]);
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return books.filter((b) => (cat === "All" || b.category === cat) && (!needle || `${b.title} ${b.author ?? ""} ${b.description ?? ""}`.toLowerCase().includes(needle)));

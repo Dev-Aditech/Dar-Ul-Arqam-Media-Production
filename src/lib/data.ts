@@ -1,4 +1,6 @@
 import { publicClient } from "@/lib/supabase/public";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { DEFAULT_CATEGORIES, type CategoryKind } from "@/lib/categories";
 import type { Article, Book, MediaItem, MediaType } from "@/lib/types";
 
 export async function getMedia(type: MediaType): Promise<MediaItem[]> {
@@ -43,3 +45,13 @@ export async function getBook(id: string): Promise<Book | null> {
   const { data } = await db.from("books").select("*").eq("id", id).eq("published", true).maybeSingle();
   return (data as Book | null) ?? null;
 }
+
+// Category names for books or articles. Falls back to the defaults until the categories table exists.
+export async function getCategoryNames(db: SupabaseClient | null, kind: CategoryKind): Promise<string[]> {
+  if (!db) return DEFAULT_CATEGORIES[kind];
+  const { data, error } = await db.from("categories").select("name").eq("kind", kind).order("name");
+  if (error || !data || data.length === 0) return DEFAULT_CATEGORIES[kind];
+  return data.map((r) => r.name as string);
+}
+
+export const getPublicCategories = (kind: CategoryKind) => getCategoryNames(publicClient(), kind);

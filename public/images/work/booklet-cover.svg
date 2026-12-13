@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#fde68a"/></linearGradient><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fbbf24" stroke-opacity="0.18" stroke-width="1.2"><rect x="0" y="0" width="40" height="40"/><rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/></g></pattern></defs>
+<rect width="600" height="800" fill="url(#g)"/><rect width="600" height="800" fill="url(#p)" opacity="0.6"/>
+<rect x="40" y="40" width="520" height="720" fill="none" stroke="#064e3b" stroke-width="6"/><rect x="56" y="56" width="488" height="688" fill="none" stroke="#b45309" stroke-width="2"/>
+<circle cx="300" cy="230" r="90" fill="#064e3b"/><path d="M300 170 c40 0 70 30 70 70 h-140 c0-40 30-70 70-70z" fill="#fbbf24"/><rect x="250" y="240" width="100" height="40" fill="#fbbf24"/>
+<text x="300" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="#064e3b">THE THREE</text>
+<text x="300" y="452" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="#064e3b">FUNDAMENTAL</text>
+<text x="300" y="504" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="#064e3b">PRINCIPLES</text>
+<rect x="240" y="530" width="120" height="4" fill="#b45309"/>
+<text x="300" y="585" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" fill="#475569">A simple study booklet</text>
+<text x="300" y="705" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#064e3b">Your Organisation Name</text>
+<text x="300" y="730" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#64748b">Sample cover design</text></svg>

@@ -8,6 +8,7 @@ const NAV = [
   { label: "Dashboard", href: "/admin", icon: "fa-house" },
   { label: "Lectures & Radio", href: "/admin/media", icon: "fa-tower-broadcast" },
   { label: "Articles", href: "/admin/articles", icon: "fa-book-open" },
+  { label: "eBook Library", href: "/admin/books", icon: "fa-book" },
   { label: "Requests", href: "/admin/requests", icon: "fa-inbox" },
 ];
 
@@ -39,6 +40,8 @@ export function AdminShell({ children, adminEmail, newRequestsCount, signOutActi
     : pathname.startsWith("/admin/media") ? "Lectures & Radio"
     : pathname.startsWith("/admin/articles/") ? "Article Editor"
     : pathname.startsWith("/admin/articles") ? "Articles"
+    : pathname.startsWith("/admin/books/") ? "Book Editor"
+    : pathname.startsWith("/admin/books") ? "eBook Library"
     : pathname.startsWith("/admin/requests") ? "Requests Inbox" : "Admin";
 
   const sidebar = () => (

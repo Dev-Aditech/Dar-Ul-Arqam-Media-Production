@@ -14,9 +14,9 @@ export default async function AdminDashboardPage() {
     return (await q).count ?? 0;
   };
 
-  const [video, audio, radio, articleCount, newRequests, reqRes, mediaRes, artRes] = await Promise.all([
+  const [video, audio, radio, articleCount, bookCount, newRequests, reqRes, mediaRes, artRes] = await Promise.all([
     count("media_items", "type", "video"), count("media_items", "type", "audio"), count("media_items", "type", "radio"),
-    count("articles"), count("service_requests", "status", "new"),
+    count("articles"), count("books"), count("service_requests", "status", "new"),
     supabase.from("service_requests").select("*").order("created_at", { ascending: false }).limit(5),
     supabase.from("media_items").select("*").order("created_at", { ascending: false }).limit(5),
     supabase.from("articles").select("*").order("created_at", { ascending: false }).limit(5),
@@ -40,18 +40,32 @@ export default async function AdminDashboardPage() {
           <Link href="/admin/media/new" className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-900 focus:ring-offset-2">
             <i className="fa-solid fa-plus text-xs text-amber-400" aria-hidden="true" /><span>Add lecture or radio program</span>
           </Link>
+          <Link href="/admin/books/new" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-900 focus:ring-offset-2">
+            <i className="fa-solid fa-book text-xs text-emerald-800" aria-hidden="true" /><span>Add a book</span>
+          </Link>
           <Link href="/admin/articles/new" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-900 focus:ring-offset-2">
             <i className="fa-solid fa-pen-nib text-xs text-emerald-800" aria-hidden="true" /><span>Write an article</span>
           </Link>
         </div>
       </div>
 
-      <section aria-label="Overview" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <section aria-label="Overview" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <StatCard label="Video series" value={video} icon="fa-video" href="/admin/media?type=video" />
         <StatCard label="Audio lectures" value={audio} icon="fa-headphones" href="/admin/media?type=audio" />
         <StatCard label="Radio programs" value={radio} icon="fa-radio" href="/admin/media?type=radio" />
         <StatCard label="Articles" value={articleCount} icon="fa-book-open" href="/admin/articles" />
+        <StatCard label="Books" value={bookCount} icon="fa-book" href="/admin/books" />
         <StatCard label="New requests" value={newRequests} icon="fa-inbox" href="/admin/requests?status=new" highlight={newRequests > 0} subtitle={newRequests > 0 ? "Needs your reply" : "All caught up"} />
+      </section>
+
+      <section className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+        <h3 className="flex items-center gap-2 text-base font-extrabold text-emerald-950"><i className="fa-solid fa-circle-question text-emerald-800" aria-hidden="true" />Posting this week&rsquo;s content</h3>
+        <ol className="mt-3 grid gap-3 text-sm text-emerald-950 sm:grid-cols-2 lg:grid-cols-4">
+          <li className="rounded-xl bg-white p-4"><strong>1. Radio program</strong><br />Click &ldquo;Add lecture or radio program&rdquo;, choose <em>Radio program</em>, pick the station and date, paste the YouTube link, and save.</li>
+          <li className="rounded-xl bg-white p-4"><strong>2. Lecture</strong><br />Same button. Choose <em>Video series</em> for a YouTube playlist, or <em>Audio lecture</em> for one audio.</li>
+          <li className="rounded-xl bg-white p-4"><strong>3. Book (PDF)</strong><br />Click &ldquo;Add a book&rdquo;, paste the Google Drive link (shared as <em>Anyone with the link</em>), choose the category, and save.</li>
+          <li className="rounded-xl bg-white p-4"><strong>4. Story or Hadith</strong><br />Click &ldquo;Write an article&rdquo;, type the text (Arabic goes in its own box), and save. Untick the box to keep it as a draft.</li>
+        </ol>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">

@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { STATIONS, parseYouTube } from "@/lib/site";
+import { BOOK_CATEGORIES, STATIONS, driveFileId, parseYouTube } from "@/lib/site";
+import { notifyNewRequest } from "@/lib/notify";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const refresh = () => revalidatePath("/", "layout");
@@ -120,6 +121,41 @@ export async function deleteArticle(formData: FormData) {
   redirect("/admin/articles");
 }
 
+/* ---------- Books (eBook library) ---------- */
+export async function saveBook(formData: FormData) {
+  const supabase = await requireAdmin();
+  const id = text(formData, "id");
+  const back = `/admin/books/${id || "new"}`;
+  const fail = (msg: string) => redirect(`${back}?error=${encodeURIComponent(msg)}`);
+
+  const title = text(formData, "title");
+  const url = text(formData, "url");
+  const category = text(formData, "category");
+  if (!title) fail("Please enter the book title.");
+  if (!BOOK_CATEGORIES.includes(category)) fail("Choose a category.");
+  if (!driveFileId(url)) fail("Paste a Google Drive link to the PDF file. It should look like drive.google.com/file/d/... (folder links do not work).");
+
+  const row = {
+    title,
+    author: text(formData, "author") || null,
+    category,
+    description: text(formData, "description") || null,
+    url,
+    published: formData.get("published") === "on",
+  };
+  const { error } = id ? await supabase.from("books").update(row).eq("id", id) : await supabase.from("books").insert(row);
+  if (error) fail("Could not save. Did you run the books.sql step in Supabase?");
+  refresh();
+  redirect("/admin/books");
+}
+
+export async function deleteBook(formData: FormData) {
+  const supabase = await requireAdmin();
+  await supabase.from("books").delete().eq("id", text(formData, "id"));
+  refresh();
+  redirect("/admin/books");
+}
+
 /* ---------- Requests ---------- */
 export async function setRequestStatus(formData: FormData) {
   const supabase = await requireAdmin();
@@ -146,13 +182,15 @@ export async function submitRequest(formData: FormData): Promise<{ ok: boolean; 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return { ok: false, error: "The site is not connected to its database yet." };
 
   const supabase = await createClient();
-  const { error } = await supabase.from("service_requests").insert({
+  const row = {
     name: name.slice(0, 120),
     phone: phone.slice(0, 30),
     service: text(formData, "service") || null,
     message: message.slice(0, 2000),
-  });
+  };
+  const { error } = await supabase.from("service_requests").insert(row);
   if (error) return { ok: false, error: "Could not send your request. Please try again." };
+  await notifyNewRequest(row);
   revalidatePath("/admin", "layout");
   return { ok: true };
 }

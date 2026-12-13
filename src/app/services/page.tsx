@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import RequestForm from "@/components/RequestForm";
+import WorkGallery from "@/components/WorkGallery";
 import { SERVICES } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Services" };
@@ -25,6 +26,15 @@ export default function Page() {
             <h2 className="text-xl font-extrabold text-slate-900 mb-5">Request a quote</h2>
             <RequestForm />
           </div>
+        </div>
+      </section>
+      <section className="py-14 sm:py-20 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Sample work</h2>
+            <p className="text-slate-600">A few examples of the kind of designs we produce. Tap any design to see it larger.</p>
+          </div>
+          <WorkGallery />
         </div>
       </section>
     </>

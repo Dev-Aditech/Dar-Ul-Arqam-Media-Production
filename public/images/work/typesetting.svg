@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500"><rect width="700" height="500" fill="#fff"/><rect x="14" y="14" width="672" height="472" fill="none" stroke="#064e3b" stroke-width="3"/><rect x="26" y="26" width="648" height="448" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="350" y="95" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#b45309" letter-spacing="4">ARABIC WITH FULL TASHKEEL</text>
+<text x="350" y="175" text-anchor="middle" font-family="Amiri, Noto Naskh Arabic, Traditional Arabic, serif" font-size="54" fill="#064e3b">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</text>
+<line x1="120" y1="225" x2="580" y2="225" stroke="#e2e8f0" stroke-width="2"/>
+<text x="350" y="275" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#b45309" letter-spacing="4">YORÙBÁ WITH TONE MARKS</text>
+<text x="350" y="340" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="600" fill="#064e3b">Àmì Ohùn: Ọ̀rọ̀ Ọlọ́run</text>
+<text x="350" y="385" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" fill="#475569">Ẹ kú àárọ̀ · Ọmọ ẹ̀kọ́ · Ìmọ̀ àti àlàáfíà</text>
+<text x="350" y="450" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#94a3b8">Sample typesetting</text></svg>

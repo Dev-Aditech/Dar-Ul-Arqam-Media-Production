@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#022c22"/><stop offset="1" stop-color="#0f766e"/></linearGradient><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fbbf24" stroke-opacity="0.18" stroke-width="1.2"><rect x="0" y="0" width="40" height="40"/><rect x="0" y="0" width="40" height="40" transform="rotate(45 20 20)"/></g></pattern></defs>
+<rect width="1200" height="420" fill="url(#g)"/><rect width="1200" height="420" fill="url(#p)"/><rect x="0" y="396" width="1200" height="24" fill="#fbbf24"/>
+<text x="60" y="120" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#fbbf24" letter-spacing="8">GRAND OPENING</text>
+<text x="60" y="210" font-family="Inter, Arial, sans-serif" font-size="84" font-weight="800" fill="#fff">Visit Our New Store</text>
+<text x="60" y="270" font-family="Inter, Arial, sans-serif" font-size="30" fill="#a7f3d0">Quality products · Honest prices · Friendly service</text>
+<rect x="60" y="306" width="330" height="56" rx="28" fill="#fbbf24"/><text x="225" y="342" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#022c22">Call 0800 000 0000</text>
+<circle cx="1020" cy="180" r="120" fill="none" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="6"/><circle cx="1020" cy="180" r="84" fill="#fbbf24" fill-opacity="0.18"/>
+<text x="1020" y="198" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="800" fill="#fff">-20%</text>
+<text x="40" y="414" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#022c22">Sample flex banner</text></svg>

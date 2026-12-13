@@ -1,5 +1,5 @@
 import { publicClient } from "@/lib/supabase/public";
-import type { Article, MediaItem, MediaType } from "@/lib/types";
+import type { Article, Book, MediaItem, MediaType } from "@/lib/types";
 
 export async function getMedia(type: MediaType): Promise<MediaItem[]> {
   const db = publicClient();
@@ -28,4 +28,18 @@ export async function getMediaItem(id: string): Promise<MediaItem | null> {
   if (!db) return null;
   const { data } = await db.from("media_items").select("*").eq("id", id).eq("published", true).maybeSingle();
   return (data as MediaItem | null) ?? null;
+}
+
+export async function getBooks(): Promise<Book[]> {
+  const db = publicClient();
+  if (!db) return [];
+  const { data } = await db.from("books").select("*").eq("published", true).order("created_at", { ascending: false });
+  return (data ?? []) as Book[];
+}
+
+export async function getBook(id: string): Promise<Book | null> {
+  const db = publicClient();
+  if (!db) return null;
+  const { data } = await db.from("books").select("*").eq("id", id).eq("published", true).maybeSingle();
+  return (data as Book | null) ?? null;
 }

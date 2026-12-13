@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SITE, STATIONS, formatDate, heroBackground } from "@/lib/site";
 import { getArticles, getMedia } from "@/lib/data";
@@ -76,6 +77,18 @@ export default async function Home() {
               )}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-5 gap-10 items-center">
+          <Image src="/images/ebook-library.png" alt="Online Islamic eBook Library: Hadith, Aqeedah, Seerah, Fiqh, Fataawaa and Women's Corner" width={640} height={640} className="md:col-span-2 mx-auto h-auto w-full max-w-xs drop-shadow-xl" />
+          <div className="md:col-span-3 space-y-4 text-center md:text-left">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Online Islamic eBook Library</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Beneficial knowledge at your fingertips</h2>
+            <p className="text-slate-600">Read Hadith, Aqeedah, Seerah, Fiqh, Fataawaa and Women&rsquo;s Corner books online, or download them as PDF to keep.</p>
+            <Link href="/library" className="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-6 py-3.5 font-bold text-white transition hover:bg-emerald-900"><i className="fa-solid fa-book-open" aria-hidden="true" />Browse the library</Link>
+          </div>
         </div>
       </section>
 

@@ -39,3 +39,14 @@ export type ServiceRequest = {
 };
 
 export type PlaylistVideo = { id: string; title: string; thumb: string };
+
+export type Book = {
+  id: string;
+  title: string;
+  author: string | null;
+  category: string;
+  description: string | null;
+  url: string;
+  published: boolean;
+  created_at: string;
+};

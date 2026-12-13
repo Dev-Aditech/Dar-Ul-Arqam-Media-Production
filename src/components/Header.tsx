@@ -38,7 +38,7 @@ export default function Header() {
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
+          <nav className="hidden xl:flex items-center gap-6 text-sm font-medium">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className={active(n.href) ? "text-emerald-800 font-semibold" : "text-slate-600 hover:text-emerald-800 transition-colors"}>
                 {n.label}
@@ -47,12 +47,12 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href={SITE.realityPayUrl} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-emerald-800 to-emerald-900 hover:from-emerald-700 hover:to-emerald-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all">
+            <a href={SITE.realityPayUrl} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 bg-linear-to-r from-emerald-800 to-emerald-900 hover:from-emerald-700 hover:to-emerald-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all">
               <i className="fa-solid fa-wallet text-amber-400" />
               <span>RealityPay</span>
               <i className="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70" />
             </a>
-            <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="lg:hidden p-2.5 rounded-xl text-emerald-900 hover:bg-slate-100">
+            <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="xl:hidden p-2.5 rounded-xl text-emerald-900 hover:bg-slate-100">
               <i className="fa-solid fa-bars text-xl" />
             </button>
           </div>
@@ -60,10 +60,10 @@ export default function Header() {
       </header>
 
       {/* Mobile drawer (kept outside the header so the blur effect does not affect its position) */}
-      <div className={`lg:hidden fixed inset-0 z-50 ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+      <div className={`xl:hidden fixed inset-0 z-50 ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-slate-900/50 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} />
 
-        <aside role="dialog" aria-modal="true" aria-label="Main menu" className={`absolute left-0 top-0 h-full w-[18.5rem] max-w-[85%] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}>
+        <aside role="dialog" aria-modal="true" aria-label="Main menu" className={`absolute left-0 top-0 h-full w-74 max-w-[85%] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex items-center justify-between px-5 pt-6 pb-4">
             <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3">
               <Image src="/images/logo.png" alt="Dar Ul-Arqam Media Production logo" width={40} height={40} className="h-10 w-10 rounded-full" />
@@ -89,7 +89,7 @@ export default function Header() {
           </nav>
 
           <div className="p-4 border-t border-slate-100">
-            <a href={SITE.realityPayUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-800 to-emerald-900 text-white font-semibold shadow-sm">
+            <a href={SITE.realityPayUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-linear-to-r from-emerald-800 to-emerald-900 text-white font-semibold shadow-sm">
               <i className="fa-solid fa-wallet text-amber-400" />
               <span>Open RealityPay</span>
               <i className="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70" />

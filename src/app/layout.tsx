@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${amiri.variable}`} suppressHydrationWarning>
-      <body className="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
+      <body className="font-sans overflow-x-clip bg-slate-50 text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
         <SiteShell header={<Header />} footer={<Footer />}>{children}</SiteShell>
         <AnalyticsClient />
       </body>

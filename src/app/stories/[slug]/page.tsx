@@ -33,8 +33,8 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <article className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
       <Link href="/stories" className="text-sm font-semibold text-emerald-800 hover:text-emerald-600"><i className="fa-solid fa-arrow-left mr-2" aria-hidden="true" />All stories & Hadith</Link>
-      <div className="mt-6 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 text-xs font-semibold">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">
           <span className="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">{article.category}</span>
           <span className="text-slate-500">{formatDate(article.published_at)}</span>
         </div>

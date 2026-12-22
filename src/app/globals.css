@@ -8,3 +8,8 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Long words, links and Arabic titles wrap instead of making the page wider than the screen */
+h1, h2, h3, h4, p, li, a, span, label {
+  overflow-wrap: break-word;
+}

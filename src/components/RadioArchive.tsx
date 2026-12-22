@@ -24,7 +24,7 @@ export default function RadioArchive({ items }: { items: MediaItem[] }) {
           return (
             <article key={p.id} className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-amber-400 transition-all flex flex-col justify-between gap-4">
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-semibold">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
                   <span className="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">{p.station}</span>
                   {p.air_date && <span className="text-slate-500">{formatDate(p.air_date)}</span>}
                 </div>

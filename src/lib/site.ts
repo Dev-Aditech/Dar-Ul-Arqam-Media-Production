@@ -16,12 +16,17 @@ export const SITE = {
   realityPayUrl: process.env.NEXT_PUBLIC_REALITYPAY_URL ?? "http://localhost:3001",
 };
 
+const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+// The live address. Shared links and share previews always use it, even while you test on your own computer.
+export const SITE_URL = envUrl && !/localhost|127\.0\.0\.1/.test(envUrl) ? envUrl : "https://darularqammediaproduction.vercel.app";
+
 export const NAV = [
+  { href: "/", label: "Home", icon: "fa-house" },
   { href: "/video-lectures", label: "Videos", icon: "fa-video" },
   { href: "/audio-lectures", label: "Audio", icon: "fa-headphones" },
   { href: "/radio", label: "Radio", icon: "fa-tower-broadcast" },
-  { href: "/library", label: "Library", icon: "fa-book" },
-  { href: "/stories", label: "Stories & Hadith", icon: "fa-book-open" },
+  { href: "/library", label: "PDF Library", icon: "fa-file-pdf" },
+  { href: "/stories", label: "Article Library", icon: "fa-book-open" },
   { href: "/services", label: "Services", icon: "fa-pen-nib" },
   { href: "/about", label: "About", icon: "fa-circle-info" },
   { href: "/contact", label: "Contact", icon: "fa-envelope" },

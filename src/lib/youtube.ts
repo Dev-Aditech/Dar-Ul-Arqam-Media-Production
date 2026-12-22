@@ -1,4 +1,5 @@
 import type { PlaylistVideo } from "@/lib/types";
+import { parseYouTube, playlistIdOf } from "@/lib/site";
 
 // Lists the videos of a YouTube playlist. Needs YOUTUBE_API_KEY in .env.local.
 // Returns null when the key is missing or YouTube does not answer, so pages can fall back to the embedded player.
@@ -36,4 +37,18 @@ export async function getPlaylistVideos(playlistId: string, max = 200): Promise<
     // fall through with whatever we have
   }
   return videos.length ? { videos, total: total || videos.length } : null;
+}
+
+// A picture for share previews: the thumbnail of the video (or of the first video in a playlist)
+export async function thumbnailFor(url: string): Promise<string | undefined> {
+  let id: string | null = null;
+  const list = playlistIdOf(url);
+  if (list) {
+    const result = await getPlaylistVideos(list, 50);
+    id = result?.videos[0]?.id ?? null;
+  } else {
+    const ref = parseYouTube(url);
+    if (ref?.kind === "video") id = ref.id;
+  }
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : undefined;
 }

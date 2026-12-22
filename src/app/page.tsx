@@ -14,18 +14,19 @@ export default async function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-emerald-950 text-white py-20 lg:py-28" style={{ backgroundImage: heroBackground("home"), backgroundSize: "cover", backgroundPosition: "center" }}>
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/90 via-emerald-950/70 to-emerald-950/30" />
+        <div className="absolute inset-0 bg-linear-to-r from-emerald-950/90 via-emerald-950/70 to-emerald-950/30" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-              Where Creativity Meets <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Beneficial Knowledge</span>
+              Where Creativity Meets <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-300 to-amber-500">Beneficial Knowledge</span>
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
               Watch and listen to Islamic lectures, follow our weekly radio programs, and read the story of Islam and the Hadith in clear words.
             </p>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
-              <Link href="/video-lectures" className="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold shadow-lg transition-all flex items-center gap-2"><i className="fa-solid fa-circle-play" />Watch lectures</Link>
-              <Link href="/stories" className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-semibold transition-all">Read stories & Hadith</Link>
+              <Link href="/video-lectures" className="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold shadow-lg transition-all flex items-center gap-2"><i className="fa-solid fa-circle-play" aria-hidden="true" />Lecture Library</Link>
+              <Link href="/stories" className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-semibold transition-all flex items-center gap-2"><i className="fa-solid fa-book-open" aria-hidden="true" />Article Library</Link>
+              <Link href="/library" className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-semibold transition-all flex items-center gap-2"><i className="fa-solid fa-file-pdf" aria-hidden="true" />PDF Library</Link>
             </div>
           </div>
           <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
@@ -117,7 +118,7 @@ export default async function Home() {
             <p className="text-slate-600">Flyers, banners, certificates, booklets, and Arabic and Yorùbá typesetting, done neatly and professionally.</p>
             <Link href="/services" className="inline-block font-bold text-emerald-800 hover:text-emerald-600">See our services</Link>
           </div>
-          <div className="p-8 rounded-3xl bg-gradient-to-br from-emerald-800 to-emerald-950 text-white space-y-3">
+          <div className="p-8 rounded-3xl bg-linear-to-br from-emerald-800 to-emerald-950 text-white space-y-3">
             <h3 className="text-xl font-extrabold">RealityPay</h3>
             <p className="text-emerald-100/90">Data, airtime, electricity, TV and other digital services on our sister website.</p>
             <a href={SITE.realityPayUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold transition-all">

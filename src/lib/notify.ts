@@ -1,10 +1,12 @@
+import { SITE_URL } from "@/lib/site";
+
 type NewRequest = { name: string; phone: string; service: string | null; message: string };
 
 // Sends an instant alert when a visitor submits a request.
 // Telegram and email are both optional: set the keys in .env.local to turn each one on.
 // A failed alert never blocks the visitor's request.
 export async function notifyNewRequest(r: NewRequest) {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const base = SITE_URL;
   const text = `New request on the Dar Ul-Arqam website\n\nName: ${r.name}\nPhone: ${r.phone}\nService: ${r.service ?? "General message"}\n\n${r.message}\n\nOpen inbox: ${base}/admin/requests`;
   const jobs: Promise<unknown>[] = [];
 
